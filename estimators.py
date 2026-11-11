@@ -1,3 +1,4 @@
+#estimators.py
 import numpy as np
 
 def gaussian_estimator(M, n, solver, rng):
