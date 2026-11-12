@@ -1,4 +1,4 @@
-#test_estimator
+#test_estimator.py
 from estimators import gaussian_estimator, rademacher_estimator, unitvec_estimator
 import numpy as np
 import pytest

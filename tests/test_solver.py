@@ -1,4 +1,4 @@
-#test_solver
+#test_solver.py
 from solver import cg_solver
 import numpy as np
 import pytest
