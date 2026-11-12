@@ -59,7 +59,8 @@ def test_probe():
 def test_reproducibility():
     #given
     rng = np.random.default_rng(5)
-    A = np.diag(rng.normal(size=(10)))
+    Q = np.linalg.qr(rng.normal(size=(10, 10)))[0]
+    A = Q @ np.diag([1, 2, 3, 4, 5, 6, 7, 8, 9, 10]) @ Q.T #constructs a SPD matrix that's not diagonal or constant on the diagonal
     solver = functools.partial(fake_solver, A)
 
     #when

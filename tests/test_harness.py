@@ -77,7 +77,7 @@ def test_run_shape():
     #given
     ss = np.random.SeedSequence(5)
     def fake_estimator(M, rng):
-        return np.ones(M)
+        return np.ones((M))
 
     #when
     result = run(20, 40, fake_estimator, ss)

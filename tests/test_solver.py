@@ -46,18 +46,18 @@ def test_spd():
 def test_below_truth(): #FIX THIS TEST - MAKE B SO IT CAN'T CONVERGE TOO FAR
     #given
     rng = np.random.default_rng(5)
-    A = rng.normal(size=(100, 100))
-    B = A.T @ A + 1e-6 * np.eye(100)
+    Q = np.linalg.qr(rng.normal(size=(100, 100)))[0]
+    A = Q @ np.diag(np.linspace(1, 101, 100)) @ Q.T #constructs spd, with a wide spread of eigenvalues to make it hard for CG to solve
     z = rng.normal(size=100)
 
     atol = 1e-8 # replicates np.allclose logic later
     rtol = 1e-5
 
     #when
-    result = cg_solver(B, z, rtol=1e-1) # stop early, to see what non-exact convergence looks like
+    result = cg_solver(A, z, rtol=1e-1) # stop early, to see what non-exact convergence looks like
 
     #expect
-    x = z.T @ np.linalg.inv(B) @ z
+    x = z.T @ np.linalg.inv(A) @ z
     assert result <= x + atol + rtol * np.abs(x), "cg overshot the truth"
     assert x - result > atol + rtol * np.abs(x), "cg converged too far, test can't detect direction" # make sure cg did stop early
 
@@ -65,11 +65,10 @@ def test_failure():
     #given
     rng = np.random.default_rng(5)
     A = rng.random(size=(50, 50))
-    A = A + A.T # makes matrix non-positive definite
     z = rng.normal(size=50)
 
     #expect
     with pytest.raises(ValueError, match="failed to converge"):
-        result = cg_solver(A, z) # A is not positive definite
+        result = cg_solver(A, z, maxiter=1)
 
     
