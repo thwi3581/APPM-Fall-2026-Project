@@ -20,5 +20,5 @@ def unitvec_estimator(M, n, solver, rng):
     z = np.eye(n)[rng.integers(0, n, size=M)]
     samples = np.empty(M)
     for i in range(M):
-        samples[i] = solver(z[i])
+        samples[i] = n * solver(z[i])
     return samples

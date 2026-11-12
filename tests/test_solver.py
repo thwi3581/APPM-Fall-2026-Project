@@ -1,3 +1,4 @@
+#test_solver
 from solver import cg_solver
 import numpy as np
 import pytest

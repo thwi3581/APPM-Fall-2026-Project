@@ -16,7 +16,9 @@ def harness(trials, M_max, epsilon, delta, estimator, ss):
     m = -1
     for i in range(running_mean.shape(1)):
         diffs = np.abs(running_mean[:, i] - trace_A)
-        if (np.mean(diffs < np.abs(epsilon * trace_A)) >+ (1 - delta)):
+        if (np.mean(diffs < np.abs(epsilon * trace_A)) >= (1 - delta)):
             m = i + 1
             break
+
+    return m
 
