@@ -1,0 +1,54 @@
+#config.py
+from dataclasses import dataclass, replace
+
+@dataclass(frozen=True)
+class Setting:
+    L: int
+    m: float
+    profile: str
+    strength: float
+
+    def __post_init__(self):
+        if self.m <= 0:
+            raise ValueError("m must be positive")
+        if self.L <= 0: # What's smallest sensible L?
+            raise ValueError("L must be positive")
+        if self.strength < 0:
+            raise ValueError("strength must be non-negative")
+        if self.profile not in ["uniform", "FILL THIS OUT"]: #Fill out names
+            raise ValueError("profile must be one of the valid options")
+        
+    def id(self):
+        return f"L{self.L}_m{self.m:g}_{self.profile}_s{self.strength:g}"
+
+@dataclass
+class RunConfig: #DECIDE DEFAULTS
+    trials: int = 1000
+    M_max: int = 1000
+    rtol: float = 1e-6
+    root_seed: int = 5
+    results_dir: str = 'results'
+
+@dataclass(frozen=True)
+class Sweep:
+    name: str
+    settings: tuple[Setting, ...]
+    estimators: tuple[str, ...] = ("gaussian", "rademacher", "unitvec")
+
+BASELINE = Setting ( #DECIDE BASELINES
+    L=32,
+    m=0.1,
+    profile="FILL THIS OUT",
+    strength=0.5
+    )
+
+masses = [0.1, 0.2] #FILL OUT
+lattices = [16, 32]
+strengths = [0, 0.25, 0.5]
+SMOKE_SETTING = Setting(L=4, m=0.1, profile="uniform", strength=0)
+
+SWEEPS = {"mass": Sweep(name="mass", settings=tuple(replace(BASELINE, m=elem) for elem in masses)),
+          "grid": Sweep(name="grid", settings=tuple(replace(BASELINE, L=elem) for elem in lattices)),
+          "background": Sweep(name="background", settings=tuple(replace(BASELINE, strength=elem) for elem in strengths)),
+          "smoke": Sweep(name="smoke", settings=(SMOKE_SETTING,)),
+          }
