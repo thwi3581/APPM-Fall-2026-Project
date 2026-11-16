@@ -16,9 +16,9 @@ def test_shape():
     solver = functools.partial(fake_solver, A)
     
     #when
-    samples_g = gaussian_estimator(20, 10, solver, rng)
-    samples_r = rademacher_estimator(20, 10, solver, rng)
-    samples_u = unitvec_estimator(20, 10, solver, rng)
+    samples_g = gaussian_estimator(20, rng, n=10, solver=solver)
+    samples_r = rademacher_estimator(20, rng, n=10, solver=solver)
+    samples_u = unitvec_estimator(20, rng, n=10, solver=solver)
 
     #expect
     assert samples_g.shape == (20,), "Gaussian shape incorrect"
@@ -36,8 +36,8 @@ def test_analytic():
     trace_C_inv = np.trace(np.linalg.inv(C))
 
     #when
-    samples_r = rademacher_estimator(20, 10, solver_r, rng)
-    samples_u = unitvec_estimator(20, 10, solver_u, rng)
+    samples_r = rademacher_estimator(20, rng, n=10, solver=solver_r)
+    samples_u = unitvec_estimator(20, rng, n=10, solver=solver_u)
 
     #expect
     assert np.allclose(samples_r, trace_A_inv), "Rademacher diag trace incorrect"
@@ -49,8 +49,8 @@ def test_probe():
     def solver(z): return z @ z
 
     #when
-    samples_r = rademacher_estimator(10, 5, solver, rng)
-    samples_u = unitvec_estimator(10, 5, solver, rng)
+    samples_r = rademacher_estimator(10, rng, n=5, solver=solver)
+    samples_u = unitvec_estimator(10, rng, n=5, solver=solver)
 
     #expect
     assert np.all(samples_r == 5), "Rademacher probing out of bounds"
@@ -64,15 +64,15 @@ def test_reproducibility():
     solver = functools.partial(fake_solver, A)
 
     #when
-    samples_g1 = gaussian_estimator(20, 10, solver, np.random.default_rng(5))
-    samples_g2 = gaussian_estimator(20, 10, solver, np.random.default_rng(5))
-    samples_g3 = gaussian_estimator(20, 10, solver, np.random.default_rng(10))
-    samples_r1 = rademacher_estimator(20, 10, solver, np.random.default_rng(5))
-    samples_r2 = rademacher_estimator(20, 10, solver, np.random.default_rng(5))
-    samples_r3 = rademacher_estimator(20, 10, solver, np.random.default_rng(10))
-    samples_u1 = unitvec_estimator(20, 10, solver, np.random.default_rng(5))
-    samples_u2 = unitvec_estimator(20, 10, solver, np.random.default_rng(5))
-    samples_u3 = unitvec_estimator(20, 10, solver, np.random.default_rng(10))
+    samples_g1 = gaussian_estimator(20, np.random.default_rng(5), n=10, solver=solver)
+    samples_g2 = gaussian_estimator(20, np.random.default_rng(5), n=10, solver=solver)
+    samples_g3 = gaussian_estimator(20, np.random.default_rng(10), n=10, solver=solver)
+    samples_r1 = rademacher_estimator(20, np.random.default_rng(5), n=10, solver=solver)
+    samples_r2 = rademacher_estimator(20, np.random.default_rng(5), n=10, solver=solver)
+    samples_r3 = rademacher_estimator(20, np.random.default_rng(10), n=10, solver=solver)
+    samples_u1 = unitvec_estimator(20, np.random.default_rng(5), n=10, solver=solver)
+    samples_u2 = unitvec_estimator(20, np.random.default_rng(5), n=10, solver=solver)
+    samples_u3 = unitvec_estimator(20, np.random.default_rng(10), n=10, solver=solver)
 
     #expect
     assert np.array_equal(samples_g1, samples_g2) and not np.all(samples_g1 == samples_g3) and not np.all(samples_g2 == samples_g3), "Gaussian samples not reproducible"
@@ -90,9 +90,9 @@ def test_unbiased():
     M = 10000
 
     #when
-    samples_g = gaussian_estimator(M, 10, solver, rng)
-    samples_r = rademacher_estimator(M, 10, solver, rng)
-    samples_u = unitvec_estimator(M, 10, solver, rng)
+    samples_g = gaussian_estimator(M, rng, n=10, solver=solver)
+    samples_r = rademacher_estimator(M, rng, n=10, solver=solver)
+    samples_u = unitvec_estimator(M, rng, n=10, solver=solver)
     mean_g = np.mean(samples_g)
     mean_r = np.mean(samples_r)
     mean_u = np.mean(samples_u)
