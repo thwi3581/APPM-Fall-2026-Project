@@ -13,9 +13,11 @@ class Setting:
             raise ValueError("m must be positive")
         if self.L <= 0: # What's smallest sensible L?
             raise ValueError("L must be positive")
-        if self.strength < 0:
-            raise ValueError("strength must be non-negative")
-        if self.profile not in ["uniform", "FILL THIS OUT"]: #Fill out names
+        if self.strength >= 1 and self.strength < 0 and self.profile != "uniform":
+            raise ValueError("strength must be between 0 and 1")
+        if self.strength != 0 and self.profile == "uniform":
+            raise ValueError("strength must be zero for a uniform profile")
+        if self.profile not in ["uniform", "step", "linear"]: #Fill out names
             raise ValueError("profile must be one of the valid options")
         
     def id(self):
@@ -35,16 +37,16 @@ class Sweep:
     settings: tuple[Setting, ...]
     estimators: tuple[str, ...] = ("gaussian", "rademacher", "unitvec")
 
-BASELINE = Setting ( #DECIDE BASELINES
+BASELINE = Setting( #DECIDE BASELINES
     L=32,
-    m=0.1,
-    profile="FILL THIS OUT",
+    m=0.5,
+    profile="step",
     strength=0.5
     )
 
-masses = [0.1, 0.2] #FILL OUT
-lattices = [16, 32]
-strengths = [0, 0.25, 0.5]
+masses = [0.05, 0.1, 0.2, 0.5, 1, 2] #FILL OUT
+lattices = [16, 32, 64]
+strengths = [0, 0.25, 0.5, 0.75, 0.9]
 SMOKE_SETTING = Setting(L=4, m=0.1, profile="uniform", strength=0)
 
 SWEEPS = {"mass": Sweep(name="mass", settings=tuple(replace(BASELINE, m=elem) for elem in masses)),

@@ -15,8 +15,9 @@ def rademacher_estimator(M, n, solver, rng):
         samples[i] = solver(z[i])
     return samples
 
-# Could speed up if we get diag(A^(-1))
-def unitvec_estimator(M, n, solver, rng):
+def unitvec_estimator(M, n, solver, rng, diag=np.array([])):
+    if diag.size != 0:
+        return n * diag[rng.integers(0, n, size=M)]
     z = np.eye(n)[rng.integers(0, n, size=M)]
     samples = np.empty(M)
     for i in range(M):
