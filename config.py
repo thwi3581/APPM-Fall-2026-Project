@@ -13,7 +13,7 @@ class Setting:
             raise ValueError("m must be positive")
         if self.L <= 0: # What's smallest sensible L?
             raise ValueError("L must be positive")
-        if self.strength >= 1 and self.strength < 0 and self.profile != "uniform":
+        if (self.strength >= 1 or self.strength < 0) and self.profile != "uniform":
             raise ValueError("strength must be between 0 and 1")
         if self.strength != 0 and self.profile == "uniform":
             raise ValueError("strength must be zero for a uniform profile")
