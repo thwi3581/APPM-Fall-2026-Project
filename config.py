@@ -25,9 +25,9 @@ class Setting:
         return f"L{self.L}_m{self.m:g}_{self.profile}_s{self.strength:g}"
 
 @dataclass
-class RunConfig: #DECIDE DEFAULTS
+class RunConfig:
     trials: int = 1000
-    M_max: int = 1000
+    M_max: int = 2000
     rtol: float = 1e-6
     root_seed: int = 5
     results_dir: str = 'results'
@@ -45,7 +45,7 @@ BASELINE = Setting( #DECIDE BASELINES
     strength=0.5
     )
 
-masses = [0.05, 0.1, 0.2, 0.5, 1, 2] #FILL OUT
+masses = [0.05, 0.1, 0.2, 0.5, 1, 2]
 lattices = [16, 32, 64]
 strengths = [0, 0.25, 0.5, 0.75, 0.9]
 CONFIG = RunConfig()
