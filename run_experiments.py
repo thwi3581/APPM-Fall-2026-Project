@@ -48,7 +48,7 @@ def main(cfg, sweeps):
                 else:                    
                     estimator = functools.partial(ESTIMATORS[estimator_name], n=problem.n, solver=solver)
                 ss = np.random.SeedSequence([cfg.root_seed, zlib.crc32(setting.id().encode()), zlib.crc32(estimator_name.encode())])
-                np.savez(f"{cfg.results_dir}/in_progress.npz",
+                np.savez(f"{cfg.results_dir}/in_progress_{setting.id()}_{estimator_name}.npz",
                             samples=run(cfg.trials, cfg.M_max, estimator, ss), 
                             exact_trace=problem.exact_trace,
                             cg_mean_iters=solver.mean_iters,
@@ -61,7 +61,7 @@ def main(cfg, sweeps):
                             trials=cfg.trials,
                             M_max=cfg.M_max,
                             setting_id=setting.id())
-                Path(f"{cfg.results_dir}/in_progress.npz").rename(f"{cfg.results_dir}/{setting.id()}_{estimator_name}.npz")
+                Path(f"{cfg.results_dir}/in_progress_{setting.id()}_{estimator_name}.npz").rename(f"{cfg.results_dir}/{setting.id()}_{estimator_name}.npz")
 
 if __name__ == "__main__":
     args = parse_args()
