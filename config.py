@@ -41,7 +41,7 @@ class Sweep:
 BASELINE = Setting( #DECIDE BASELINES
     L=32,
     m=0.5,
-    profile="step",
+    profile="linear", #"step"
     strength=0.5
     )
 
