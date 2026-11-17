@@ -2,6 +2,8 @@ import numpy as np
 import scipy.sparse as sp
 import scipy.sparse.linalg as spla
 
+PROFILES = ("uniform", "step", "linear")
+
 def make_mass_profile(N: int, kind: str, m2_mean: float, strength: float) -> np.ndarray:
     #validation
     if strength >= 1 or strength < 0:

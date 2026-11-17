@@ -26,7 +26,7 @@ class Solver:
 
     @property
     def mean_iters(self):
-        return self.total_iters / self.calls
+        return 0 if self.calls == 0 else self.total_iters / self.calls
 
     def _count(self, xk):
         self._current += 1
