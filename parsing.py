@@ -27,6 +27,7 @@ for array in tqdm(arrays):
                     "epsilon": epsilon,
                     "delta": delta,
                     "M": M if M != -1 else None,
+                    "failed_convergence": True if M is None else False,
                     "exact_trace": array['exact_trace'],
                     "setting_id": array['setting_id'],
                     "L": array['L'],
