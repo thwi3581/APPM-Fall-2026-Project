@@ -17,6 +17,14 @@ STYLE = {
     "rademacher": dict(color="red", marker="s", label="Hutchinson"),
     "unitvec":    dict(color="green", marker="^", label="Unit vector"),
 }
+TEXT_WIDTH = 6.5
+plt.rcParams.update({
+    "font.size" : 10,
+    "axes.labelsize" : 10,
+    "xtick.labelsize" : 9,
+    "ytick.labelsize" : 9, 
+    "legend.fontsize" : 10
+})
 
 def select_constants(profile, **fixed):
     constants = df[np.isclose(df.epsilon, EPSILON)
@@ -38,7 +46,7 @@ def plot_estimators(ax, constants, x):
     ax.grid(True, alpha=0.3)
 
 #fig 1 - mass sweep
-fig, ax = plt.subplots(figsize=(6, 4))
+fig, ax = plt.subplots(figsize=(TEXT_WIDTH, 0.62 * TEXT_WIDTH), layout="constrained")
 plot_estimators(ax, select_constants("step", L=BASELINE.L, strength=BASELINE.strength), x="mass")
 
 ax.set_xscale("log", base=10)
@@ -53,11 +61,10 @@ ax.yaxis.set_minor_locator(NullLocator())
 
 ax.set_xlabel("mass, m")
 ax.legend()
-fig.suptitle("ε = δ = 0.05")
-fig.savefig(OUT / "mass_sweep.pdf", bbox_inches="tight")
+fig.savefig(OUT / "mass_sweep.pdf")
 
 #fig 2 - background for step vs. linear
-fig, axes = plt.subplots(1, 2, figsize=(9, 4), sharey=True)
+fig, axes = plt.subplots(1, 2, figsize=(TEXT_WIDTH, 0.4 * TEXT_WIDTH), layout="constrained", sharey=True)
 for ax, profile in zip(axes, ["step", "linear"]):
     plot_estimators(ax, select_constants(profile, L=BASELINE.L, mass=BASELINE.m), x="strength")
     ax.set_title(profile)
@@ -70,14 +77,13 @@ ax.yaxis.set_minor_locator(NullLocator())
     
 axes[0].legend()
 axes[1].set_ylabel("")
-fig.suptitle("ε = δ = 0.05")
-fig.savefig(OUT / "background.pdf", bbox_inches="tight")
+fig.savefig(OUT / "background.pdf")
 
 #fig 3 - grid size
-fig, ax = plt.subplots(figsize=(6, 4))
+fig, ax = plt.subplots(figsize=(TEXT_WIDTH, 0.62 * TEXT_WIDTH), layout="constrained")
 plot_estimators(ax, select_constants("step", mass=BASELINE.m, strength=BASELINE.strength), x="L")
 
-ax.set_xscale("log", base=2)
+ax.set_xscale("log", base=10)
 ax.set_xticks([16, 32, 64])
 ax.xaxis.set_major_formatter(ScalarFormatter())
 ax.xaxis.set_minor_locator(NullLocator())
@@ -89,5 +95,4 @@ ax.yaxis.set_minor_locator(NullLocator())
 
 ax.set_xlabel("grid size, L")
 ax.legend()
-fig.suptitle("ε = δ = 0.05")
-fig.savefig(OUT / "grid_size.pdf", bbox_inches="tight")
+fig.savefig(OUT / "grid_size.pdf")
