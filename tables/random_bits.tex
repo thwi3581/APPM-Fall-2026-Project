@@ -1,0 +1,9 @@
+\begin{tabular}{lcrrr}
+\toprule
+Estimator & Bits per sample & Bits per sample ($n = 1024$) & Samples needed, $M$ & Total random bits \\
+\midrule
+Gaussian & $64n$ & 65,536 & 9 & 589,824 \\
+Hutchinson & $n$ & 1,024 & 6 & 6,144 \\
+Unit vector & $\lceil \log_2 n \rceil$ & 10 & 18 & 180 \\
+\bottomrule
+\end{tabular}
