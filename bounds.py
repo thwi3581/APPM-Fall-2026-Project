@@ -11,3 +11,8 @@ def gaussian_bound_inverse(delta, M):
 def hutchinson_bound_inverse(delta, M, n):
     return np.sqrt(6 * np.log(2 * n / delta) / M)
 #def unit_vector_bound(epsilon, delta): not sure uses trace
+
+def unitvec_bound(eps, delta, diag):
+    diag = np.asarray(diag)
+    r_D = diag.size * diag.max() / diag.sum()
+    return 0.5 * eps**(-2) * np.log(2 / delta) * r_D**2

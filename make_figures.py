@@ -4,7 +4,8 @@ import numpy as np
 import pandas as pd
 from pathlib import Path
 from config import BASELINE
-from bounds import gaussian_bound, hutchinson_bound
+from bounds import gaussian_bound, hutchinson_bound, unitvec_bound
+from problem import build_problem
 
 df = pd.read_csv("results.csv")
 OUT = Path("figures")
@@ -106,9 +107,12 @@ for estimator, style in STYLE.items():
     d = observed[observed.estimator == estimator]
     ax.plot(d["epsilon"], d["M"], linestyle="none", **style)
 
+prob = build_problem(BASELINE)
+
 eps = np.geomspace(0.01, 0.1, 200)
 ax.plot(eps, gaussian_bound(eps, DELTA), color=STYLE["gaussian"]["color"], linestyle="--", label="Gaussian bound")
 ax.plot(eps, hutchinson_bound(eps, DELTA, n=BASELINE.L**2), color=STYLE["rademacher"]["color"], linestyle="--", label="Hutchinson bound")
+ax.plot(eps, unitvec_bound(eps, DELTA, diag=prob.diag), color=STYLE["unitvec"]["color"], linestyle="--", label="Unit vector bound")
 
 ax.set_xscale("log", base=10)
 ax.set_xticks([0.1, 0.05, 0.02, 0.01])
