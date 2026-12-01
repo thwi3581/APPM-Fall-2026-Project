@@ -70,7 +70,7 @@ fig, axes = plt.subplots(1, 2, figsize=(TEXT_WIDTH, 0.4 * TEXT_WIDTH), layout="c
 for ax, profile in zip(axes, ["step", "linear"]):
     plot_estimators(ax, select_constants(profile, L=BASELINE.L, mass=BASELINE.m), x="strength")
     ax.set_title(profile)
-    ax.set_xlabel("background strength, s")
+    ax.set_xlabel("background strength, α")
 
 ax.set_yscale("log", base=10)
 ax.set_yticks([1, 10, 100])
@@ -95,7 +95,7 @@ ax.set_yticks([2, 4, 8, 16, 32])
 ax.yaxis.set_major_formatter(ScalarFormatter())
 ax.yaxis.set_minor_locator(NullLocator())
 
-ax.set_xlabel("grid size, L")
+ax.set_xlabel("grid size, N")
 ax.legend()
 fig.savefig(OUT / "grid_size.pdf")
 
