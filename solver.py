@@ -30,5 +30,3 @@ class Solver:
 
     def _count(self, xk):
         self._current += 1
-
-# TODO: Justify rtol bounds
