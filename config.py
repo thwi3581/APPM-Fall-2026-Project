@@ -38,10 +38,10 @@ class Sweep:
     settings: tuple[Setting, ...]
     estimators: tuple[str, ...] = ("gaussian", "rademacher", "unitvec")
 
-BASELINE = Setting( #DECIDE BASELINES
+BASELINE = Setting(
     L=32,
     m=0.5,
-    profile="step", #switch to linear to run linear profile
+    profile="step",
     strength=0.5
     )
 
