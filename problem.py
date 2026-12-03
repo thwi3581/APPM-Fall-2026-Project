@@ -12,7 +12,7 @@ class Problem:
 
     Attributes:
         setting: The Setting that defines the problem.
-        A: The $N^{2} \times N^{2}$ Klein-Gordon operator from §3.2
+        A: The $N^{2} \times N^{2}$ Klein-Gordon operator from §3.2.
         exact_trace: The true value of $\tr(A^{-1})$.
         profile: The mass profile used to build A. This array holds $m^2_{ij}$, not $m_{ij}$.
         diag: The diagonal of $A^{-1}$, what the unit vector estimator samples from.

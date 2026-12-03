@@ -11,7 +11,7 @@ def analyze(results, trace_A_inv, epsilon, delta):
         delta: The allowed failure probability.
         
     Returns:
-        An integer $M^*$ as defined above. If the $(\epsilon, \delta)$ condition still isn't met after a capped number of samples, $M^*$ is -1.
+        An integer $M^*$ as defined above. If the $(\epsilon, \delta)$ condition still isn't met after a capped number of samples (M_max), $M^*$ is -1.
     """
     M_max = results.shape[1]
     running_mean = np.cumsum(results, axis=1) / np.arange(1, M_max + 1)

@@ -1,5 +1,4 @@
 #bounds.py
-"""The paper's $A$ is our $A^{-1}$ in all three bounds."""
 import numpy as np
 
 def gaussian_bound(epsilon, delta):
@@ -15,7 +14,7 @@ def gaussian_bound(epsilon, delta):
     return 20 / epsilon**2 * np.log(2 / delta)
 
 def hutchinson_bound(epsilon, delta, n):
-    r"""Computes the theoretical bound on the number of samples sufficient for the Hutchinson estimator to reach tolerance, as defined in Avron and Toledo's Theorem 7.1 as $M \geq 6 \epsilon^{-2} \ln(2 \text{rank}(A) / \delta)$.
+    r"""Computes the theoretical bound on the number of samples sufficient for the Hutchinson estimator to reach tolerance, as defined in Avron and Toledo's Theorem 7.1 as $M \geq 6 \epsilon^{-2} \ln(2 \text{rank}(A^{-1}) / \delta)$.
     
     Args:
         epsilon: The relative error threshold.
@@ -28,7 +27,7 @@ def hutchinson_bound(epsilon, delta, n):
     return 6 / epsilon**2 * np.log(2 * n / delta)
 
 def unitvec_bound(epsilon, delta, diag):
-    r"""Computes the theoretical bound on the number of samples sufficient for the unit vector estimator to reach tolerance, as defined in Avron and Toledo's Theorem 8.2 as $M \geq \frac{1}{2} \epsilon^{-2} \ln(\frac{2}{\delta}) r_D^2(A)$, where $r_D(A) = \frac{n \, \max_i(A_{ii})}{\tr(A)}$.
+    r"""Computes the theoretical bound on the number of samples sufficient for the unit vector estimator to reach tolerance, as defined in Avron and Toledo's Theorem 8.2 as $M \geq \frac{1}{2} \epsilon^{-2} \ln(\frac{2}{\delta}) r_D^2(A^{-1})$, where $r_D(A^{-1}) = \frac{n \, \max_i((A^{-1})_{ii})}{\tr(A^{-1})}$.
     
     Args:
         epsilon: The relative error threshold.
